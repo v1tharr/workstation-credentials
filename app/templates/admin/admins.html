@@ -8,10 +8,10 @@
     <tbody>
     {% for a in admins %}
     <tr>
-      <td class="mono">{{ a.username }}</td>
-      <td>{{ 'владелец' if a.role == 'owner' else 'админ' }}</td>
-      <td><span class="tag {{ 'open' if a.active else 'closed' }}">{{ 'активен' if a.active else 'отключён' }}</span></td>
-      <td>
+      <td class="mono" data-label="Логин">{{ a.username }}</td>
+      <td data-label="Роль">{{ 'владелец' if a.role == 'owner' else 'админ' }}</td>
+      <td data-label="Статус"><span class="tag {{ 'open' if a.active else 'closed' }}">{{ 'активен' if a.active else 'отключён' }}</span></td>
+      <td class="cell-wide" data-label="Новый пароль">
         <form class="inline" method="post" action="{{ url_for('admin.admin_reset_password', admin_id=a.id) }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <input type="password" name="password" placeholder="не менее {{ min_pw }} символов" autocomplete="new-password">

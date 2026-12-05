@@ -8,7 +8,7 @@
     <thead><tr><th>Время</th><th>Кто</th><th>Действие</th><th>Детали</th></tr></thead>
     <tbody>
     {% for r in rows %}
-    <tr><td class="ts">{{ r.ts|ts }}</td><td>{{ r.admin }}</td><td class="mono">{{ r.action }}</td><td>{{ r.details }}</td></tr>
+    <tr><td class="ts" data-label="Время">{{ r.ts|ts }}</td><td data-label="Кто">{{ r.admin }}</td><td class="mono" data-label="Действие">{{ r.action }}</td><td class="cell-wide" data-label="Детали">{{ r.details }}</td></tr>
     {% endfor %}
     </tbody>
   </table>

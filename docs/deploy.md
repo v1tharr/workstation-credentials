@@ -9,7 +9,7 @@
 ```bash
 git clone https://github.com/v1tharr/workstation-credentials.git
 cd workstation-credentials
-git checkout v0.1.0        # конкретный релиз; без этой строки будет последняя версия из main
+git checkout v0.1.1        # конкретный релиз; без этой строки будет последняя версия из main
 ./setup.sh                    # создаёт .env с ключами; если .env уже есть, не трогает его
 ```
 

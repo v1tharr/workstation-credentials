@@ -9,10 +9,10 @@
     <tbody>
     {% for e in exams %}
     <tr>
-      <td><a class="row-link" href="{{ url_for('admin.exam_edit', exam_id=e.id) }}">{{ e.title }}</a></td>
-      <td><span class="tag {{ e.status }}">{{ 'открыто' if e.status == 'open' else 'закрыто' }}</span></td>
-      <td>{{ e.n_slots }}</td>
-      <td>{{ e.n_active }}</td>
+      <td class="cell-wide" data-label="Название"><a class="row-link" href="{{ url_for('admin.exam_edit', exam_id=e.id) }}">{{ e.title }}</a></td>
+      <td data-label="Статус"><span class="tag {{ e.status }}">{{ 'открыто' if e.status == 'open' else 'закрыто' }}</span></td>
+      <td data-label="Мест">{{ e.n_slots }}</td>
+      <td data-label="Активных">{{ e.n_active }}</td>
       <td class="right"><a class="btn btn-ghost sm" href="{{ url_for('admin.exam_edit', exam_id=e.id) }}">Открыть</a></td>
     </tr>
     {% endfor %}

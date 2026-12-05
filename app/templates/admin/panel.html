@@ -31,10 +31,10 @@
     <tbody>
     {% for r in pending %}
     <tr>
-      <td class="code-cell">{{ r.code }}</td>
-      <td class="mono">{{ r.ip }}</td>
-      <td class="ts">{{ r.created_at|ts }}</td>
-      <td>
+      <td class="code-cell" data-label="Код">{{ r.code }}</td>
+      <td class="mono" data-label="IP">{{ r.ip }}</td>
+      <td class="ts" data-label="Создан">{{ r.created_at|ts }}</td>
+      <td class="cell-wide" data-label="Привязать к рабочему месту">
         <form class="inline" method="post" action="{{ url_for('admin.activate') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <input type="hidden" name="code" value="{{ r.code }}">
@@ -73,12 +73,12 @@
     <tbody>
     {% for r in active %}
     <tr>
-      <td class="code-cell">{{ r.code }}</td>
-      <td>{{ r.title }}</td>
-      <td class="mono">{{ r.label }}</td>
-      <td class="mono">{{ r.ip }}</td>
-      <td class="ts">{{ r.activated_at|ts }}</td>
-      <td class="ts">{{ r.activated_by }}</td>
+      <td class="code-cell" data-label="Код">{{ r.code }}</td>
+      <td data-label="Мероприятие">{{ r.title }}</td>
+      <td class="mono" data-label="Место">{{ r.label }}</td>
+      <td class="mono" data-label="IP">{{ r.ip }}</td>
+      <td class="ts" data-label="Активирован">{{ r.activated_at|ts }}</td>
+      <td class="ts" data-label="Кем">{{ r.activated_by }}</td>
       <td>
         <form method="post" action="{{ url_for('admin.revoke') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">

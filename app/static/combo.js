@@ -42,7 +42,7 @@
           if (q && !o.textContent.toLowerCase().includes(q)) return false;
           const it = make("div", "combo-item", o.textContent);
           it.classList.toggle("selected", o.selected);
-          it.addEventListener("mousedown", (e) => { e.preventDefault(); pick(o); });
+          it.addEventListener("click", () => pick(o));
           parent.append(it);
           items.push(it);
           it._opt = o;
@@ -79,9 +79,11 @@
       };
       const close = () => {
         panel.remove();
-        document.removeEventListener("mousedown", outside, true);
+        document.removeEventListener("pointerdown", outside, true);
         window.removeEventListener("resize", onScroll);
         window.removeEventListener("scroll", onScroll, true);
+        window.visualViewport?.removeEventListener("resize", onScroll);
+        window.visualViewport?.removeEventListener("scroll", onScroll);
         current = null;
         btn.focus({ preventScroll: true });
       };
@@ -102,15 +104,20 @@
       // позиция: под кнопкой, а если внизу тесно — над ней; при прокрутке страницы следует за кнопкой
       const place = () => {
         const r = btn.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return close();
-        const below = window.innerHeight - r.bottom - 12;
-        const above = r.top - 12;
+        const viewport = window.visualViewport;
+        const left = viewport?.offsetLeft || 0;
+        const top = viewport?.offsetTop || 0;
+        const width = viewport?.width || document.documentElement.clientWidth;
+        const bottom = top + (viewport?.height || window.innerHeight);
+        if (r.bottom < top || r.top > bottom) return close();
+        const below = bottom - r.bottom - 12;
+        const above = r.top - top - 12;
         const up = below < 220 && above > below;
-        panel.style.left = r.left + "px";
-        panel.style.minWidth = Math.max(r.width, 220) + "px";
-        panel.style.maxHeight = Math.min(340, up ? above : below) + "px";
-        panel.style.top = up ? "auto" : r.bottom + 4 + "px";
-        panel.style.bottom = up ? window.innerHeight - r.top + 4 + "px" : "auto";
+        const panelWidth = Math.min(Math.max(r.width, 220), width - 16);
+        panel.style.width = panelWidth + "px";
+        panel.style.left = Math.max(left + 8, Math.min(r.left, left + width - panelWidth - 8)) + "px";
+        panel.style.maxHeight = Math.max(0, Math.min(340, up ? above : below)) + "px";
+        panel.style.top = (up ? r.top - 4 - panel.getBoundingClientRect().height : r.bottom + 4) + "px";
       };
       place();
       reposition = place;
@@ -125,13 +132,15 @@
         panel.addEventListener("keydown", onKey);
         panel.focus();
       }
-      document.addEventListener("mousedown", outside, true);
+      document.addEventListener("pointerdown", outside, true);
       window.addEventListener("resize", onScroll);
       window.addEventListener("scroll", onScroll, true);
-      current = { close };
+      window.visualViewport?.addEventListener("resize", onScroll);
+      window.visualViewport?.addEventListener("scroll", onScroll);
+      current = { close, btn };
     }
 
-    btn.addEventListener("click", () => (current ? current.close() : open()));
+    btn.addEventListener("click", () => (current?.btn === btn ? current.close() : open()));
     select._combo = { refresh };
     refresh();
   }

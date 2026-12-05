@@ -45,9 +45,9 @@
     {% for s in slots %}
     <tr>
       {% for c in columns %}
-      <td class="mono">{% if c.secret %}••••••••{% else %}{{ s.data.get(c.key, '') }}{% endif %}</td>
+      <td class="mono" data-label="{{ c.label }}">{% if c.secret %}••••••••{% else %}{{ s.data.get(c.key, '') }}{% endif %}</td>
       {% endfor %}
-      <td class="right nowrap">
+      <td class="right nowrap cell-wide">
         {% if s.busy %}<span class="tag open">занято</span>{% endif %}
         <a class="btn btn-ghost sm" href="{{ url_for('admin.slot_preview', exam_id=exam.id, slot_id=s.id) }}">Вид участника</a>
         <a class="btn btn-ghost sm" href="{{ url_for('admin.slot_edit', exam_id=exam.id, slot_id=s.id) }}">Изменить</a>
